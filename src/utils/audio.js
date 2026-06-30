@@ -1,9 +1,20 @@
 // ── Speech Synthesis ────────────────────────────────────────────────────
 export const LANG_VOICE = { en: "en-US", es: "es-ES", pt: "pt-BR" };
 
-// Prefer cloud/non-local voices — they use neural synthesis on modern browsers
+// High-quality voice names by platform (macOS built-in, Chrome, Windows)
+const PREFERRED_VOICE_NAMES = {
+  'en-US': ['Google US English', 'Samantha', 'Alex', 'Karen', 'Daniel'],
+  'es-ES': ['Google español', 'Mónica', 'Monica', 'Jorge', 'Paulina'],
+  'pt-BR': ['Google português do Brasil', 'Luciana', 'Felipe'],
+};
+
 const getBestVoice = (lang) => {
   const voices = window.speechSynthesis.getVoices();
+  const preferred = PREFERRED_VOICE_NAMES[lang] || [];
+  for (const name of preferred) {
+    const v = voices.find(v => v.name.includes(name));
+    if (v) return v;
+  }
   const prefix = lang.split('-')[0];
   return (
     voices.find(v => v.lang === lang && !v.localService) ||

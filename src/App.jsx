@@ -32,6 +32,18 @@ export default function BibleLingo() {
   useEffect(() => { saveLS("bl_badges", earnedBadges); }, [earnedBadges]);
   useEffect(() => { saveLS("bl_lang", selectedLang); }, [selectedLang]);
 
+  // Reset streak if user skipped more than 1 day
+  useEffect(() => {
+    const saved = loadLS("bl_stats", null);
+    if (saved?.lastDate) {
+      const today = new Date().toISOString().slice(0, 10);
+      const diffDays = Math.floor((new Date(today) - new Date(saved.lastDate)) / 86400000);
+      if (diffDays > 1) {
+        setStats(s => ({ ...s, streak: 0 }));
+      }
+    }
+  }, []);
+
   const checkBadges = useCallback((newStats) => {
     const newlyEarned = BADGES_DEF.filter(b => !earnedBadges.includes(b.id) && b.check(newStats));
     if (newlyEarned.length > 0) {
@@ -46,12 +58,24 @@ export default function BibleLingo() {
     if (passed) {
       const newCompleted = [...new Set([...completedLessons, lesson.id])];
       setCompletedLessons(newCompleted);
+      const today = new Date().toISOString().slice(0, 10);
       const day = new Date().getDay();
       const newWeeklyXP = [...stats.weeklyXP];
       newWeeklyXP[day] = (newWeeklyXP[day] || 0) + xpEarned;
+
+      let newStreak = stats.streak;
+      if (stats.lastDate !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toISOString().slice(0, 10);
+        newStreak = stats.lastDate === yesterdayStr ? stats.streak + 1 : 1;
+      }
+
       const newStats = {
         ...stats,
         totalXP: stats.totalXP + xpEarned,
+        streak: newStreak,
+        lastDate: today,
         lessonsCompleted: newCompleted.length,
         perfectLessons: stats.perfectLessons + (perfect ? 1 : 0),
         weeklyXP: newWeeklyXP,

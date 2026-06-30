@@ -17,6 +17,8 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
   const [matchedPairs, setMatchedPairs] = useState([]);
   const [wrongPairs, setWrongPairs] = useState([]);
   const [shuffledTargets, setShuffledTargets] = useState([]);
+  const [shuffledOptions, setShuffledOptions] = useState([]);
+  const [shuffledPtPairs, setShuffledPtPairs] = useState([]);
   const [showXpBadge, setShowXpBadge] = useState(false);
 
   const ex = exercises[idx];
@@ -33,6 +35,10 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
     }
     if (ex.type === "match_pairs") {
       setShuffledTargets(shuffle(ex.pairs.map(p => p.target)));
+      setShuffledPtPairs(shuffle(ex.pairs.map(p => p.pt)));
+    }
+    if (ex.type === "fill_blank" || ex.type === "multiple_choice") {
+      setShuffledOptions(shuffle(ex.options));
     }
     setSelectedOpt(null);
     setMatchSel({ pt: null, target: null });
@@ -227,7 +233,7 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
             {/* MULTIPLE CHOICE / FILL BLANK: A-D answer cards */}
             {isChoice && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {ex.options.map((opt, i) => (
+                {shuffledOptions.map((opt, i) => (
                   <button key={opt}
                     onClick={() => { if (!feedback) { speak(opt, LANG_VOICE[lang]); setSelectedOpt(opt); } }}
                     style={{
@@ -316,7 +322,7 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
               <div style={{ display: 'flex', gap: 10 }}>
                 {["pt", "target"].map(side => (
                   <div key={side} style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {(side === "pt" ? ex.pairs.map(p => p.pt) : shuffledTargets).map(val => {
+                    {(side === "pt" ? shuffledPtPairs : shuffledTargets).map(val => {
                       const matched = matchedPairs.find(m => m[side] === val);
                       const selected = matchSel[side] === val;
                       const wrong = wrongPairs.includes(val);
@@ -381,20 +387,25 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
 
             {/* Wrong feedback */}
             {feedback === 'wrong' && (
-              <div className="bl-feedback-bar" style={{ margin: '6px 14px 18px', padding: '16px 20px', background: 'rgba(239,83,80,0.15)', borderTop: `3px solid ${C.error}`, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                  <span style={{ fontSize: 22, flexShrink: 0 }}>❌</span>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.error, fontFamily: "'Nunito', sans-serif" }}>Try Again</div>
-                    <div style={{ fontSize: 12, color: C.textSecondary, marginTop: 2, fontFamily: "'Nunito', sans-serif", whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {ex.target || ex.answer ? `Answer: ${ex.target || ex.answer}` : ''}
+              <div className="bl-feedback-bar" style={{ margin: '6px 14px 18px', padding: '16px 20px', background: 'rgba(239,83,80,0.15)', borderTop: `3px solid ${C.error}`, borderRadius: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ fontSize: 22, flexShrink: 0 }}>❌</span>
+                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.error, fontFamily: "'Nunito', sans-serif" }}>Incorreto</div>
+                  </div>
+                  <button onClick={handleNext}
+                    style={{ background: C.error, color: '#fff', fontFamily: "'Nunito', sans-serif", fontWeight: 800, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', borderRadius: 12, padding: '10px 18px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                    {isFinishStep ? "Finish" : "Continue"}
+                  </button>
+                </div>
+                {(ex.target || ex.answer) && (
+                  <div style={{ marginTop: 10, padding: '8px 12px', background: 'rgba(102,187,106,0.15)', border: `1px solid ${C.success}`, borderRadius: 10 }}>
+                    <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.success, fontFamily: "'Nunito', sans-serif", marginBottom: 3 }}>Resposta correta</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: C.success, fontFamily: "'Nunito', sans-serif" }}>
+                      {ex.answer || ex.target}
                     </div>
                   </div>
-                </div>
-                <button onClick={handleNext}
-                  style={{ background: C.error, color: '#fff', fontFamily: "'Nunito', sans-serif", fontWeight: 800, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', borderRadius: 12, padding: '10px 18px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                  {isFinishStep ? "Finish" : "Continue"}
-                </button>
+                )}
               </div>
             )}
 

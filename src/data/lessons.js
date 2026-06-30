@@ -33,7 +33,7 @@ export const LESSONS = [
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Genesis 1:1" },
         sentence: "In the ___ God created the heavens and the earth.",
-        answer: "beginning", options: ["beginning","end","darkness","void"],
+        answer: "beginning", options: ["beginning","start","first","time"],
       },
       {
         type: "fill_blank", lang: "en", source: "NIV",
@@ -199,13 +199,13 @@ export const LESSONS = [
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Psalm 119:105" },
         sentence: "Your word is a ___ for my feet, a light on my path.",
-        answer: "lamp", options: ["lamp","fire","star","torch"],
+        answer: "lamp", options: ["lamp","torch","candle","lantern"],
       },
       {
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Psalm 119:105" },
         sentence: "Your word is a lamp for my feet, a light on my ___.",
-        answer: "path", options: ["path","way","journey","road"],
+        answer: "path", options: ["path","road","way","steps"],
       },
       {
         type: "multiple_choice", lang: "en", source: "NIV",
@@ -282,7 +282,7 @@ export const LESSONS = [
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Hebrews 11:1" },
         sentence: "Now faith is ___ in what we hope for and assurance about what we do not see.",
-        answer: "confidence", options: ["confidence","proof","trust","belief"],
+        answer: "confidence", options: ["confidence","certainty","trust","belief"],
       },
       {
         type: "fill_blank", lang: "en", source: "NIV",
@@ -365,7 +365,7 @@ export const LESSONS = [
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Philippians 4:7" },
         sentence: "The peace of God, which ___ all understanding, will guard your hearts and your minds.",
-        answer: "transcends", options: ["transcends","surpasses","exceeds","passes"],
+        answer: "transcends", options: ["transcends","surpasses","exceeds","fills"],
       },
       {
         type: "fill_blank", lang: "en", source: "NIV",
@@ -454,7 +454,7 @@ export const LESSONS = [
         type: "fill_blank", lang: "en", source: "NIV",
         verse: { ref: "Philippians 4:13" },
         sentence: "I can do all ___ through him who gives me strength.",
-        answer: "this", options: ["this","things","it","much"],
+        answer: "this", options: ["this","things","it","that"],
       },
       {
         type: "multiple_choice", lang: "en", source: "NIV",
