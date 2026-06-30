@@ -8,8 +8,23 @@ const PREFERRED_VOICE_NAMES = {
   'pt-BR': ['Google português do Brasil', 'Luciana', 'Felipe'],
 };
 
+let _cachedVoices = [];
+
+const refreshVoices = () => {
+  if (!window.speechSynthesis) return;
+  const v = window.speechSynthesis.getVoices();
+  if (v && v.length) _cachedVoices = v;
+};
+
+// Pré-carrega as vozes assim que possível (Chrome carrega de forma assíncrona)
+export const initSpeech = () => {
+  if (!window.speechSynthesis) return;
+  refreshVoices();
+  window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+};
+
 const getBestVoice = (lang) => {
-  const voices = window.speechSynthesis.getVoices();
+  const voices = _cachedVoices.length ? _cachedVoices : window.speechSynthesis.getVoices();
   const preferred = PREFERRED_VOICE_NAMES[lang] || [];
   for (const name of preferred) {
     const v = voices.find(v => v.name.includes(name));
@@ -26,24 +41,31 @@ const getBestVoice = (lang) => {
 };
 
 export const speak = (text, lang = "en-US") => {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
+  if (!window.speechSynthesis || !text) return;
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  // Bug conhecido do Chrome: após cancel(), a fila pode ficar "pausada"
+  if (synth.paused) synth.resume();
 
   const doSpeak = () => {
+    refreshVoices();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = 0.78;
     u.pitch = 1;
     const voice = getBestVoice(lang);
     if (voice) u.voice = voice;
-    window.speechSynthesis.speak(u);
+    u.onerror = () => {}; // fallback silencioso
+    synth.speak(u);
+    // Chrome às vezes "congela" a síntese; resume garante o início
+    if (synth.paused) synth.resume();
   };
 
-  // Chrome loads voices asynchronously; wait if not ready yet
-  if (window.speechSynthesis.getVoices().length > 0) {
+  // Chrome carrega vozes de forma assíncrona; aguarda se ainda não houver
+  if ((_cachedVoices.length || synth.getVoices().length) > 0) {
     doSpeak();
   } else {
-    window.speechSynthesis.addEventListener('voiceschanged', doSpeak, { once: true });
+    synth.addEventListener('voiceschanged', doSpeak, { once: true });
   }
 };
 

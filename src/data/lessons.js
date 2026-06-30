@@ -1,6 +1,16 @@
 export const LANG_FLAG = { en: "🇺🇸", es: "🇪🇸" };
 export const LANG_NAME = { en: "Inglês", es: "Espanhol" };
 
+// ─── ETAPAS (agrupam os níveis por temática) ────────────────────────────────
+// Para adicionar uma nova etapa (ex: Pentateuco), basta:
+//   1. acrescentar um objeto aqui com um novo `id`
+//   2. criar lições em LESSONS com `stage: <esse id>`
+// Ex: { id: 3, title: "Pentateuco", subtitle: "Gênesis a Deuteronômio", icon: "📜", color: "#A78BFA" }
+export const STAGES = [
+  { id: 1, title: "Fundamentos da Fé", subtitle: "Primeiros versículos", icon: "📖", color: "#4FC3F7" },
+  { id: 2, title: "Promessas de Deus",  subtitle: "Fé, paz e força",      icon: "🕊️", color: "#FFB703" },
+];
+
 export const WEEKLY_THEMES = [
   { week: 0, icon: "🌾", title: "Parábolas",        refs: ["Matthew 13:3","Luke 15:4","Luke 10:30"] },
   { week: 1, icon: "🎵", title: "Salmos",            refs: ["Psalm 23:1","Psalm 46:1","Psalm 121:1"] },
@@ -20,7 +30,7 @@ export const LESSONS = [
   // RV1909: "En el principio creó Dios los cielos y la tierra."
   // ═══════════════════════════════════════════════════════
   {
-    id: 1, phase: 1, title: "Criação", icon: "🌍", xpReward: 20,
+    id: 1, stage: 1, title: "Criação", icon: "🌍", xpReward: 20,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {
@@ -103,7 +113,7 @@ export const LESSONS = [
   // RV1909: "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito."
   // ═══════════════════════════════════════════════════════
   {
-    id: 2, phase: 1, title: "Amor", icon: "❤️", xpReward: 25,
+    id: 2, stage: 1, title: "Amor", icon: "❤️", xpReward: 25,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {
@@ -186,7 +196,7 @@ export const LESSONS = [
   // RV1909: "Lámpara es a mis pies tu palabra, y lumbrera a mi camino."
   // ═══════════════════════════════════════════════════════
   {
-    id: 3, phase: 1, title: "Luz", icon: "✨", xpReward: 30,
+    id: 3, stage: 1, title: "Luz", icon: "✨", xpReward: 30,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {
@@ -269,7 +279,7 @@ export const LESSONS = [
   // RV1909: "Es pues la fe la sustancia de las cosas que se esperan."
   // ═══════════════════════════════════════════════════════
   {
-    id: 4, phase: 2, title: "Fé", icon: "🙏", xpReward: 35,
+    id: 4, stage: 2, title: "Fé", icon: "🙏", xpReward: 35,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {
@@ -352,7 +362,7 @@ export const LESSONS = [
   // RV1909: "La paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones."
   // ═══════════════════════════════════════════════════════
   {
-    id: 5, phase: 2, title: "Paz", icon: "🕊️", xpReward: 35,
+    id: 5, stage: 2, title: "Paz", icon: "🕊️", xpReward: 35,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {
@@ -435,7 +445,7 @@ export const LESSONS = [
   // RV1909: "Todo lo puedo en Cristo que me fortalece."
   // ═══════════════════════════════════════════════════════
   {
-    id: 6, phase: 2, title: "Força", icon: "💪", xpReward: 40,
+    id: 6, stage: 2, title: "Força", icon: "💪", xpReward: 40,
     exercises: [
       // ── ENGLISH (NIV) ──────────────────────────────────
       {

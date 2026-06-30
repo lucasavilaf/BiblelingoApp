@@ -216,17 +216,35 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
 
             {/* Instruction heading */}
             <div style={{ fontSize: 24, fontWeight: 800, color: C.textPrimary, lineHeight: 1.2 }}>
-              {isWordOrder && "Arrange the words:"}
-              {ex.type === "fill_blank" && "Complete the verse:"}
-              {ex.type === "multiple_choice" && (ex.question || "What comes next?")}
-              {isMatchPairs && "Match the pairs:"}
+              {isWordOrder && "Organize as palavras:"}
+              {ex.type === "fill_blank" && "Complete o versículo:"}
+              {ex.type === "multiple_choice" && (ex.question || "O que vem a seguir?")}
+              {isMatchPairs && "Relacione os pares:"}
             </div>
 
-            {/* Audio button for word order */}
-            {isWordOrder && ex.target && (
-              <button onClick={() => speak(ex.target, LANG_VOICE[lang])}
+            {/* Sentence to complete (fill_blank) */}
+            {ex.type === "fill_blank" && ex.sentence && (
+              <div style={{ background: 'linear-gradient(135deg, #1e2a3a 0%, #1A1D23 100%)', borderLeft: `4px solid ${C.primary}`, borderRadius: '0 14px 14px 0', padding: '14px 16px', fontSize: 16, color: C.textPrimary, lineHeight: 1.7, fontWeight: 500 }}>
+                {ex.sentence.split("___").map((part, i, arr) => (
+                  <span key={i}>
+                    {part}
+                    {i < arr.length - 1 && (
+                      <span style={{ display: 'inline-block', minWidth: 56, borderBottom: `3px solid ${C.primary}`, margin: '0 4px', verticalAlign: 'middle', height: 18 }} />
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Audio button (word order, fill_blank, multiple choice) */}
+            {((isWordOrder && ex.target) || (ex.type === "fill_blank" && ex.sentence) || (ex.type === "multiple_choice" && ex.answer)) && (
+              <button onClick={() => {
+                if (isWordOrder) speak(ex.target, LANG_VOICE[lang]);
+                else if (ex.type === "fill_blank") speak(ex.sentence.replace("___", ex.answer), LANG_VOICE[lang]);
+                else speak(ex.answer, LANG_VOICE[lang]);
+              }}
                 style={{ background: C.bgSurface, border: 'none', borderRadius: 10, padding: '6px 14px', fontSize: 13, fontWeight: 700, color: C.primary, cursor: 'pointer', alignSelf: 'flex-start' }}>
-                🔊 Listen
+                🔊 Ouvir
               </button>
             )}
 
@@ -274,13 +292,13 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
             {isWordOrder && (
               <>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.textSecondary }}>
-                  Your answer
+                  Sua resposta
                 </div>
 
                 <div style={{ background: C.bgCard, border: '2px dashed rgba(79,195,247,0.3)', borderRadius: 20, padding: 16, minHeight: 88, display: 'flex', flexWrap: 'wrap', gap: 8, alignContent: 'flex-start' }}>
                   {selectedWords.length === 0 && (
                     <div style={{ width: '100%', textAlign: 'center', color: C.textSecondary, fontSize: 13, padding: '10px 0' }}>
-                      Tap words below to place them here
+                      Toque nas palavras abaixo para colocá-las aqui
                     </div>
                   )}
                   {selectedWords.map((w, i) => (
@@ -298,7 +316,7 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
 
                 <div style={{ height: 1, background: 'rgba(255,255,255,0.07)' }} />
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.textSecondary }}>
-                  Word bank
+                  Banco de palavras
                 </div>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, minHeight: 40 }}>
@@ -359,11 +377,11 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
               <div style={{ padding: '12px 20px 24px', display: 'flex', gap: 12, borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                 <button onClick={onExit}
                   style={{ flex: 1, background: 'transparent', color: C.textSecondary, fontWeight: 700, fontSize: 15, border: `2px solid ${C.bgSurface}`, borderRadius: 16, padding: '13px 0', cursor: 'pointer', fontFamily: "'Nunito', sans-serif" }}>
-                  Skip
+                  Pular
                 </button>
                 <button onClick={handleCheck} disabled={checkDisabled()}
                   style={{ flex: 2, background: checkDisabled() ? C.bgSurface : C.primary, color: checkDisabled() ? C.textSecondary : '#0D1117', fontWeight: 700, fontSize: 15, border: 'none', borderBottom: checkDisabled() ? '4px solid transparent' : `4px solid ${C.primaryDark}`, borderRadius: 16, padding: '13px 0', cursor: checkDisabled() ? 'not-allowed' : 'pointer', boxShadow: checkDisabled() ? 'none' : C.shadowBtn, fontFamily: "'Nunito', sans-serif", transition: 'background 0.15s, color 0.15s' }}>
-                  Check
+                  Verificar
                 </button>
               </div>
             )}
@@ -374,13 +392,13 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                   <span style={{ fontSize: 22, flexShrink: 0 }}>✅</span>
                   <div>
-                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.success, fontFamily: "'Nunito', sans-serif" }}>Correct!</div>
-                    <div style={{ fontSize: 12, color: C.textSecondary, marginTop: 2, fontFamily: "'Nunito', sans-serif" }}>Keep it up! 🙏</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.success, fontFamily: "'Nunito', sans-serif" }}>Correto!</div>
+                    <div style={{ fontSize: 12, color: C.textSecondary, marginTop: 2, fontFamily: "'Nunito', sans-serif" }}>Continue assim! 🙏</div>
                   </div>
                 </div>
                 <button onClick={handleNext}
                   style={{ background: C.primary, color: '#0D1117', fontFamily: "'Nunito', sans-serif", fontWeight: 800, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', borderRadius: 12, padding: '10px 18px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                  {isFinishStep ? "Finish" : "Continue"}
+                  {isFinishStep ? "Finalizar" : "Continuar"}
                 </button>
               </div>
             )}
@@ -395,7 +413,7 @@ export default function LessonScreen({ lesson, lang, onFinish, onExit }) {
                   </div>
                   <button onClick={handleNext}
                     style={{ background: C.error, color: '#fff', fontFamily: "'Nunito', sans-serif", fontWeight: 800, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', border: 'none', borderRadius: 12, padding: '10px 18px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                    {isFinishStep ? "Finish" : "Continue"}
+                    {isFinishStep ? "Finalizar" : "Continuar"}
                   </button>
                 </div>
                 {(ex.target || ex.answer) && (

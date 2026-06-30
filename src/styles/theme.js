@@ -183,6 +183,12 @@ export const S = {
     letterSpacing: 2,
     margin: '16px 0 8px',
   },
+  stageBanner: {
+    margin: '4px 16px 0',
+    borderRadius: 16,
+    padding: '14px 16px',
+    boxShadow: C.shadow,
+  },
   nodeWrap: {
     display: 'flex',
     flexDirection: 'column',

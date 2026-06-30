@@ -154,7 +154,7 @@ export default function ChallengeTab({ lang, onFinish }) {
         <span style={{ fontSize: 12, color: C.textSecondary, fontWeight: 700 }}>{step + 1}/{verses.length}</span>
       </div>
 
-      <div style={{ flex: 1, overflowY: "auto", padding: "12px 0 100px" }}>
+      <div style={{ flex: 1, overflowY: "auto", padding: "12px 0 180px" }}>
         <div style={S.card}>
           <div style={{ ...S.langTag, color: C.gold, background: 'rgba(255,183,3,0.12)' }}>{theme.icon} {theme.title}</div>
           <div style={S.instruction}>Complete o versículo</div>
@@ -182,12 +182,14 @@ export default function ChallengeTab({ lang, onFinish }) {
 
       {feedback && (
         <div className="bl-feedback-bar" style={{
-          position: 'fixed', bottom: 0, left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 480,
-          margin: '6px 0 0',
-          padding: '16px 20px 24px',
-          background: feedback === "correct" ? 'rgba(102,187,106,0.15)' : 'rgba(239,83,80,0.15)',
+          position: 'fixed', bottom: 62, left: '50%', transform: 'translateX(-50%)', width: '100%', maxWidth: 480,
+          margin: 0,
+          padding: '16px 20px',
+          background: feedback === "correct" ? '#1f2e25' : '#2e2122',
           borderTop: `3px solid ${feedback === "correct" ? C.success : C.error}`,
-          display: "flex", alignItems: "center", gap: 12, zIndex: 20,
+          borderRadius: '16px 16px 0 0',
+          boxShadow: '0 -6px 20px rgba(0,0,0,0.35)',
+          display: "flex", alignItems: "center", gap: 12, zIndex: 30,
         }}>
           <div style={{ fontSize: 28 }}>{feedback === "correct" ? "✅" : "❌"}</div>
           <div style={{ flex: 1 }}>

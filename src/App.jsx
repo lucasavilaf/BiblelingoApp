@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { S, C } from "./styles/theme";
 import { loadLS, saveLS } from "./utils/storage";
+import { initSpeech } from "./utils/audio";
 import { LESSONS, LANG_FLAG, LANG_NAME } from "./data/lessons";
 import { BADGES_DEF } from "./data/badges";
 import LessonScreen from "./components/LessonScreen";
@@ -31,6 +32,9 @@ export default function BibleLingo() {
   useEffect(() => { saveLS("bl_completed", completedLessons); }, [completedLessons]);
   useEffect(() => { saveLS("bl_badges", earnedBadges); }, [earnedBadges]);
   useEffect(() => { saveLS("bl_lang", selectedLang); }, [selectedLang]);
+
+  // Pré-carrega as vozes de narração (corrige áudio no Chrome)
+  useEffect(() => { initSpeech(); }, []);
 
   // Reset streak if user skipped more than 1 day
   useEffect(() => {
